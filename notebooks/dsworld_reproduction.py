@@ -72,7 +72,7 @@ def _(mo, transition_rows):
 def _(mo, routing_rows):
     selected_seed = mo.ui.dropdown(
         options={f"Seed {row['seed']}": index for index, row in enumerate(routing_rows)},
-        value=0,
+        value="Seed 17",
         label="Inspect a routing seed",
     )
     selected_seed
