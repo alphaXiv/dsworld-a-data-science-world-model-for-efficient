@@ -428,14 +428,30 @@ def parse_llm(text, row):
         failure = 1 if failure else 0
     except Exception:
         failure = 0
+    try:
+        features_after = int(value.get("features_after") or row["features_before"])
+    except (TypeError, ValueError):
+        features_after = int(row["features_before"])
+    try:
+        validation_score = float(value.get("validation_score"))
+        if not np.isfinite(validation_score):
+            raise ValueError("non-finite score")
+    except (TypeError, ValueError):
+        validation_score = 0.5
+    try:
+        failure_probability = float(value.get("failure_probability"))
+        if not np.isfinite(failure_probability):
+            raise ValueError("non-finite probability")
+    except (TypeError, ValueError):
+        failure_probability = float(failure)
     return {
         "failure": failure,
         "error_type": value.get("error_type") if value.get("error_type") in valid_error else "none",
-        "features_after": int(value.get("features_after", row["features_before"])),
+        "features_after": features_after,
         "score_bin": value.get("score_bin") if value.get("score_bin") in valid_score else "medium",
         "runtime_bin": value.get("runtime_bin") if value.get("runtime_bin") in valid_runtime else "medium",
-        "validation_score": float(np.clip(value.get("validation_score", 0.5), 0, 1)),
-        "failure_probability": float(np.clip(value.get("failure_probability", failure), 0, 1)),
+        "validation_score": float(np.clip(validation_score, 0, 1)),
+        "failure_probability": float(np.clip(failure_probability, 0, 1)),
         "raw": text[-500:],
     }
 
