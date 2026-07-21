@@ -2,7 +2,7 @@
   "seed": 17,
   "actions_per_dataset": 72,
   "test_dataset_count": 2,
-  "holdout_model_family": "svc",
+  "holdout_model_family": "rf",
   "llm_eval_examples": 80,
   "prompt_model": "Qwen/Qwen2.5-0.5B-Instruct",
   "routing_execute_fraction": 0.30,
