@@ -4,6 +4,8 @@
 
 [![Open in molab](https://marimo.io/molab-shield.svg)](https://molab.marimo.io/github/alphaXiv/dsworld-a-data-science-world-model-for-efficient/blob/main/notebooks/dsworld_reproduction.py)
 
+Exact Molab URL: https://molab.marimo.io/github/alphaXiv/dsworld-a-data-science-world-model-for-efficient/blob/main/notebooks/dsworld_reproduction.py
+
 Can a model of a data-science environment predict what an operation will do, then safely substitute that prediction for selected real executions? DSWorld answers yes using an 8K transition corpus, a Qwen3-8B simulator, a router, and reflective reinforcement learning. This reproduction isolates the same two measurable ideas with public data and bounded classical workflows.
 
 **Assessment: partially reproduced.** Structured prediction beat prompt-only Qwen overall on dataset-disjoint transitions, and routed search was faster while retaining near-baseline best validation score. The strongest routed policy averaged 2.176× rather than the paper's 3–6× inference speedup, empirical lookup remained competitive, and unseen operation families exposed uneven schema/runtime transfer.

@@ -2,6 +2,8 @@
 
 [![Open in molab](https://marimo.io/molab-shield.svg)](https://molab.marimo.io/github/alphaXiv/dsworld-a-data-science-world-model-for-efficient/blob/main/notebooks/dsworld_reproduction.py)
 
+Exact Molab URL: https://molab.marimo.io/github/alphaXiv/dsworld-a-data-science-world-model-for-efficient/blob/main/notebooks/dsworld_reproduction.py
+
 This repository tests two claims from **DSWorld: A Data Science World Model for Efficient Autonomous Agents** ([arXiv:2607.15901](https://arxiv.org/abs/2607.15901)): whether a structured transition model predicts data-science state changes more accurately than a prompt-only LLM, and whether cost-aware simulation reduces search time without materially reducing the best validation score.
 
 **Assessment: partially reproduced.** Across six dataset-disjoint splits, structured mean field accuracy was **0.735** versus **0.530** for prompt-only Qwen2.5-0.5B (+38.8% relative) and **0.722** for empirical lookup. Aggressive routed search averaged **2.176× speedup**, **99.20% best-score retention**, and **66.7% fewer real executions** across four seeds. The paper reports a 35.6% transition-prediction gain and 3–6× inference acceleration; our metrics and scale are not numerically comparable, and operation-family transfer was mixed.
@@ -9,6 +11,7 @@ This repository tests two claims from **DSWorld: A Data Science World Model for 
 The reproduction substitutes 576 deterministic transitions from eight public OpenML datasets, compact random-forest predictors, Qwen2.5-0.5B/1.5B prompt controls, and sklearn workflow search for the paper's DSWorld-8K corpus, Qwen3-8B simulator, reflective RL loop, and MLE-Bench agents. Formal runs used Kubernetes on NVIDIA RTX PRO 6000 Blackwell GPUs, with **16 GPUs peak** and **0.9 elapsed wall hours**.
 
 - [Read the detailed report](reports/dsworld/report.md)
+- [Read the extended implementation and field-level report](reports/dsworld-reproduction/report.md)
 - [Open the self-contained marimo notebook](notebooks/dsworld_reproduction.py)
 - [Inspect the measured summary data](results/summary.json)
 
