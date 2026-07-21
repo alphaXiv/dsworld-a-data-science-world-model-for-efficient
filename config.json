@@ -4,10 +4,9 @@
   "test_dataset_count": 2,
   "llm_eval_examples": 80,
   "prompt_model": "Qwen/Qwen2.5-0.5B-Instruct",
-  "routing_execute_fraction": 0.30,
+  "routing_execute_fraction": 0.50,
   "routing_period": 5,
   "include_dataset_identity": false,
   "max_rows": 1800,
   "search_candidates": 30
 }
-
