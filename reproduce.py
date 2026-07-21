@@ -576,8 +576,19 @@ def main():
         shuffled = names[:]
         rng.shuffle(shuffled)
         test_names = shuffled[-cfg["test_dataset_count"]:]
-        train = corpus[~corpus.dataset_name.isin(test_names)].reset_index(drop=True)
-        test = corpus[corpus.dataset_name.isin(test_names)].reset_index(drop=True)
+        holdout_family = cfg.get("holdout_model_family")
+        if holdout_family:
+            train = corpus[
+                (~corpus.dataset_name.isin(test_names))
+                & (corpus.model != holdout_family)
+            ].reset_index(drop=True)
+            test = corpus[
+                corpus.dataset_name.isin(test_names)
+                & (corpus.model == holdout_family)
+            ].reset_index(drop=True)
+        else:
+            train = corpus[~corpus.dataset_name.isin(test_names)].reset_index(drop=True)
+            test = corpus[corpus.dataset_name.isin(test_names)].reset_index(drop=True)
         structured, lookup, structured_pred, models, pre = structured_and_lookup(train, test, cfg)
         llm_eval = test.sample(min(cfg["llm_eval_examples"], len(test)), random_state=cfg["seed"]).reset_index(drop=True)
         eval_path.write_text(llm_eval.to_json(orient="records"))
@@ -589,6 +600,7 @@ def main():
             "dataset_names": names,
             "train_dataset_names": [n for n in names if n not in test_names],
             "test_dataset_names": test_names,
+            "holdout_model_family": holdout_family,
             "fetch_failures": fetch_failures,
             "transition_count": len(corpus),
             "train_transition_count": len(train),
