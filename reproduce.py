@@ -475,18 +475,27 @@ def run_llm_shard(rows, cfg, rank, world, local_rank):
     dist.barrier()
 
 
-def predict_candidate(row, models, pre, cfg):
-    frame = pd.DataFrame([row])
+def predict_candidates(rows, models, pre, cfg):
+    """Predict a candidate set in one vectorized forest call."""
+    frame = pd.DataFrame(rows)
     numeric, categorical = feature_columns(cfg)
     X = pre.transform(frame[numeric + categorical])
     failure_model = models["failure"]
     classes = list(failure_model.classes_)
-    p_failure = failure_model.predict_proba(X)[0, classes.index(1)] if 1 in classes else 0.0
-    return {
-        "score": float(np.clip(models["score_regressor"].predict(X)[0], 0, 1)),
-        "failure_probability": float(p_failure),
-        "runtime_bin": str(models["runtime_bin"].predict(X)[0]),
-    }
+    if 1 in classes:
+        failure_probabilities = failure_model.predict_proba(X)[:, classes.index(1)]
+    else:
+        failure_probabilities = np.zeros(len(rows))
+    scores = np.clip(models["score_regressor"].predict(X), 0, 1)
+    runtime_bins = models["runtime_bin"].predict(X)
+    return [
+        {
+            "score": float(scores[i]),
+            "failure_probability": float(failure_probabilities[i]),
+            "runtime_bin": str(runtime_bins[i]),
+        }
+        for i in range(len(rows))
+    ]
 
 
 def run_search(datasets_by_name, test_names, models, pre, cfg):
@@ -502,10 +511,11 @@ def run_search(datasets_by_name, test_names, models, pre, cfg):
         all_valid = [r["validation_score"] for r in all_results if not r["failure"]]
 
         sim_start = time.perf_counter()
-        candidates = []
-        for i, action in enumerate(actions):
-            row = {**state, **action}
-            candidates.append((i, action, predict_candidate(row, models, pre, cfg)))
+        candidate_rows = [{**state, **action} for action in actions]
+        candidate_predictions = predict_candidates(candidate_rows, models, pre, cfg)
+        candidates = [
+            (i, action, candidate_predictions[i]) for i, action in enumerate(actions)
+        ]
         safe = [c for c in candidates if c[2]["failure_probability"] < 0.5]
         safe.sort(key=lambda c: c[2]["score"], reverse=True)
         execute_n = max(2, math.ceil(len(actions) * cfg["routing_execute_fraction"]))
@@ -634,4 +644,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
