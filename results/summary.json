@@ -38,6 +38,5 @@
     {"family": "svc", "test_transitions": 39, "structured_field_accuracy": 0.5282051282, "prompt_llm_field_accuracy": 0.4923076923, "lookup_field_accuracy": 0.4051282051, "structured_score_rmse": 0.1406457578, "prompt_llm_score_rmse": 0.3697899490},
     {"family": "random_forest", "test_transitions": 36, "structured_field_accuracy": 0.5111111111, "prompt_llm_field_accuracy": 0.5833333333, "lookup_field_accuracy": 0.3666666667, "structured_score_rmse": 0.1281775350, "prompt_llm_score_rmse": 0.3711179687}
   ],
-  "compute": {"backend": "kubernetes", "gpu_model": "NVIDIA RTX PRO 6000 Blackwell", "peak_concurrent_gpus": 16, "wall_hours": 0.9}
+  "compute": {"backend": "kubernetes", "gpu_model": "NVIDIA RTX PRO 6000 Blackwell", "peak_concurrent_gpus": 16, "wall_hours": 0.837021}
 }
-

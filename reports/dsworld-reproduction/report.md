@@ -130,7 +130,7 @@ performance.
 All formal work used the configured **Kubernetes** cluster. Each successful job
 allocated four **NVIDIA RTX PRO 6000 Blackwell** GPUs for sharded prompt inference;
 peak concurrent allocation was **16 GPUs**. Actual elapsed wall time from the first
-Kubernetes submission through the final terminal evidence run was **0.90 hours**.
+Kubernetes submission through the final terminal evidence run was **0.837021 hours**.
 There were 14 successful terminal runs, four diagnostic failures, and five early
 cancellations of overlapping variants. Failed startup branches produced no metrics.
 
@@ -157,4 +157,3 @@ workloads. More operation-family holdouts and confidence-aware routing would cla
 whether the random-forest reversal is sparse-sample variance or a systematic
 generalization limit. Until then, the evidence supports a useful bounded mechanism,
 not the paper's complete system or headline speed magnitude.
-

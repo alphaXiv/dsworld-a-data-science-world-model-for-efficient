@@ -72,7 +72,7 @@ Structured score and failure predictions transferred, but exact runtime/score bi
 
 ## Compute and provenance
 
-All formal evidence came from OpenResearch-supervised Kubernetes Jobs on **NVIDIA RTX PRO 6000 Blackwell** GPUs. Each run allocated four GPUs for distributed prompt inference; peak concurrency was **16 GPUs**. Actual end-to-end elapsed wall time from the first Kubernetes submission through the final terminal run was **0.9 hours**. Successful scientific runs took about 7.5–8.6 minutes each. Failed startup/parser attempts are not counted as evidence.
+All formal evidence came from OpenResearch-supervised Kubernetes Jobs on **NVIDIA RTX PRO 6000 Blackwell** GPUs. Each run allocated four GPUs for distributed prompt inference; peak concurrency was **16 GPUs**. Actual end-to-end elapsed wall time from the first Kubernetes submission through the final terminal run was **0.837021 hours**. Successful scientific runs took about 7.5–8.6 minutes each. Failed startup/parser attempts are not counted as evidence.
 
 Important lineage:
 

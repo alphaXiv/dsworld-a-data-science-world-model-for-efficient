@@ -115,7 +115,7 @@ def _(mo):
     mo.md(r"""
     ## Evidence boundary
 
-    This is not a numerical rerun of the authors' 8K agent corpus, Qwen3-8B simulator, reflective RL loop, or MLE-Bench agents. It is a public, bounded analogue designed to isolate the same two causal claims. All formal measurements came from supervised Kubernetes runs on NVIDIA RTX PRO 6000 Blackwell GPUs (16 GPUs peak, 0.9 elapsed wall hours).
+    This is not a numerical rerun of the authors' 8K agent corpus, Qwen3-8B simulator, reflective RL loop, or MLE-Bench agents. It is a public, bounded analogue designed to isolate the same two causal claims. All formal measurements came from supervised Kubernetes runs on NVIDIA RTX PRO 6000 Blackwell GPUs (16 GPUs peak, 0.837021 elapsed wall hours).
 
     See the [full report](https://github.com/alphaXiv/dsworld-a-data-science-world-model-for-efficient/blob/main/reports/dsworld/report.md) for branch provenance, per-claim assessments, and limitations.
     """)
