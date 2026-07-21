@@ -1,0 +1,43 @@
+{
+  "paper": {
+    "paper_id": "2607.15901",
+    "transition_average": 0.781,
+    "strongest_llm_average": 0.576,
+    "relative_transition_gain": 0.356,
+    "search_speedup_range": [3.0, 6.0]
+  },
+  "dataset_disjoint_transition_seeds": [
+    {"seed": 17, "held_out": ["australian", "breast-w"], "structured_field_accuracy": 0.6708333333, "prompt_llm_field_accuracy": 0.5525, "lookup_field_accuracy": 0.6902777778, "structured_score_rmse": 0.1401181997, "prompt_llm_score_rmse": 0.3291293874},
+    {"seed": 29, "held_out": ["blood-transfusion", "diabetes"], "structured_field_accuracy": 0.7166666667, "prompt_llm_field_accuracy": 0.3975, "lookup_field_accuracy": 0.6777777778, "structured_score_rmse": 0.1539160336, "prompt_llm_score_rmse": 0.3763166161},
+    {"seed": 41, "held_out": ["blood-transfusion", "breast-w"], "structured_field_accuracy": 0.8013888889, "prompt_llm_field_accuracy": 0.4525, "lookup_field_accuracy": 0.7597222222, "structured_score_rmse": 0.1361468286, "prompt_llm_score_rmse": 0.3884410383},
+    {"seed": 31, "held_out": ["wdbc", "iris"], "structured_field_accuracy": 0.8097222222, "prompt_llm_field_accuracy": 0.6175, "lookup_field_accuracy": 0.7430555556, "structured_score_rmse": 0.1700490567, "prompt_llm_score_rmse": 0.3683582589},
+    {"seed": 47, "held_out": ["iris", "spambase"], "structured_field_accuracy": 0.7625, "prompt_llm_field_accuracy": 0.6125, "lookup_field_accuracy": 0.7347222222, "structured_score_rmse": 0.1099704012, "prompt_llm_score_rmse": 0.3861992712},
+    {"seed": 73, "held_out": ["iris", "credit-g"], "structured_field_accuracy": 0.6513888889, "prompt_llm_field_accuracy": 0.5475, "lookup_field_accuracy": 0.7291666667, "structured_score_rmse": 0.1880601135, "prompt_llm_score_rmse": 0.4009682255}
+  ],
+  "transition_means": {
+    "structured_field_accuracy": 0.7354166667,
+    "prompt_llm_field_accuracy": 0.53,
+    "lookup_field_accuracy": 0.7224537037,
+    "structured_score_rmse": 0.1497101055,
+    "prompt_llm_score_rmse": 0.3749021329,
+    "structured_failure_brier": 0.00046752,
+    "prompt_llm_failure_brier": 0.8077801728
+  },
+  "aggressive_routing_seeds": [
+    {"seed": 17, "speedup": 2.1114896598, "score_retention": 0.9874776386, "real_execution_reduction": 0.70},
+    {"seed": 31, "speedup": 1.9522867627, "score_retention": 1.0035714286, "real_execution_reduction": 0.6666666667},
+    {"seed": 47, "speedup": 2.4495477985, "score_retention": 0.9988479263, "real_execution_reduction": 0.65},
+    {"seed": 73, "speedup": 2.1919381073, "score_retention": 0.9779411765, "real_execution_reduction": 0.65}
+  ],
+  "aggressive_routing_means": {
+    "speedup": 2.1763155821,
+    "score_retention": 0.9919595425,
+    "real_execution_reduction": 0.6666666667
+  },
+  "operation_family_holdouts": [
+    {"family": "svc", "test_transitions": 39, "structured_field_accuracy": 0.5282051282, "prompt_llm_field_accuracy": 0.4923076923, "lookup_field_accuracy": 0.4051282051, "structured_score_rmse": 0.1406457578, "prompt_llm_score_rmse": 0.3697899490},
+    {"family": "random_forest", "test_transitions": 36, "structured_field_accuracy": 0.5111111111, "prompt_llm_field_accuracy": 0.5833333333, "lookup_field_accuracy": 0.3666666667, "structured_score_rmse": 0.1281775350, "prompt_llm_score_rmse": 0.3711179687}
+  ],
+  "compute": {"backend": "kubernetes", "gpu_model": "NVIDIA RTX PRO 6000 Blackwell", "peak_concurrent_gpus": 16, "wall_hours": 0.9}
+}
+

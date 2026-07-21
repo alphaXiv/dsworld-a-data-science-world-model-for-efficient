@@ -1,0 +1,2 @@
+{"schemaVersion":1,"paperId":"2607.15901","title":"DSWorld bounded public reproduction","description":"A structured predictor beat prompt-only Qwen overall and cost-aware routing delivered 2.18x mean speedup at 99.2% score retention, with mixed operation-family transfer.","verdict":"partially-reproduced","reportPath":"reports/dsworld/report.md","notebookPath":"notebooks/dsworld_reproduction.py","compute":{"backend":"kubernetes","gpuModel":"NVIDIA RTX PRO 6000 Blackwell","gpuCount":16,"wallHours":0.9}}
+

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="520" viewBox="0 0 1100 520" role="img" aria-labelledby="title desc">
+  <title id="title">Observed transition accuracy and aggressive-routing speedup</title>
+  <desc id="desc">Left: mean field accuracy across six dataset-disjoint seeds was 0.735 structured, 0.530 prompt Qwen, and 0.722 lookup. Right: aggressive routing speedups for seeds 17, 31, 47, and 73 were 2.111, 1.952, 2.450, and 2.192, with mean best-score retention 99.20 percent.</desc>
+  <rect width="1100" height="520" fill="#ffffff"/>
+  <style>
+    text { font-family: Inter, Arial, sans-serif; fill: #172033; }
+    .title { font-size: 22px; font-weight: 700; }
+    .subtitle { font-size: 15px; fill: #566176; }
+    .axis { stroke: #9aa4b6; stroke-width: 1; }
+    .grid { stroke: #e6eaf0; stroke-width: 1; }
+    .label { font-size: 14px; }
+    .value { font-size: 15px; font-weight: 700; }
+  </style>
+  <text x="55" y="38" class="title">Structured prediction wins overall; routing trades executions for speed</text>
+  <text x="55" y="64" class="subtitle">All values are from completed Kubernetes logs; error bars are not implied.</text>
+
+  <text x="70" y="105" class="title" font-size="18">Mean transition-field accuracy</text>
+  <text x="70" y="126" class="subtitle">Six dataset-disjoint seeds</text>
+  <line x1="90" y1="430" x2="475" y2="430" class="axis"/>
+  <line x1="90" y1="150" x2="90" y2="430" class="axis"/>
+  <line x1="90" y1="368" x2="475" y2="368" class="grid"/>
+  <line x1="90" y1="306" x2="475" y2="306" class="grid"/>
+  <line x1="90" y1="244" x2="475" y2="244" class="grid"/>
+  <line x1="90" y1="182" x2="475" y2="182" class="grid"/>
+  <text x="56" y="435" class="label">0.0</text><text x="56" y="373" class="label">0.2</text>
+  <text x="56" y="311" class="label">0.4</text><text x="56" y="249" class="label">0.6</text><text x="56" y="187" class="label">0.8</text>
+  <rect x="125" y="202" width="82" height="228" rx="4" fill="#4f46e5"/>
+  <rect x="244" y="266" width="82" height="164" rx="4" fill="#e8793e"/>
+  <rect x="363" y="206" width="82" height="224" rx="4" fill="#22a06b"/>
+  <text x="147" y="192" class="value">0.735</text><text x="266" y="256" class="value">0.530</text><text x="385" y="196" class="value">0.722</text>
+  <text x="126" y="455" class="label">Structured</text><text x="253" y="455" class="label">Qwen</text><text x="378" y="455" class="label">Lookup</text>
+
+  <text x="585" y="105" class="title" font-size="18">Aggressive-router speedup</text>
+  <text x="585" y="126" class="subtitle">15% execute policy; mean score retention 99.20%</text>
+  <line x1="605" y1="430" x2="1040" y2="430" class="axis"/>
+  <line x1="605" y1="150" x2="605" y2="430" class="axis"/>
+  <line x1="605" y1="337" x2="1040" y2="337" class="grid"/>
+  <line x1="605" y1="244" x2="1040" y2="244" class="grid"/>
+  <line x1="605" y1="151" x2="1040" y2="151" class="grid"/>
+  <text x="572" y="435" class="label">0×</text><text x="572" y="342" class="label">1×</text><text x="572" y="249" class="label">2×</text><text x="572" y="156" class="label">3×</text>
+  <rect x="645" y="234" width="70" height="196" rx="4" fill="#4f46e5"/>
+  <rect x="745" y="249" width="70" height="181" rx="4" fill="#4f46e5"/>
+  <rect x="845" y="202" width="70" height="228" rx="4" fill="#4f46e5"/>
+  <rect x="945" y="226" width="70" height="204" rx="4" fill="#4f46e5"/>
+  <text x="654" y="224" class="value">2.111×</text><text x="754" y="239" class="value">1.952×</text><text x="854" y="192" class="value">2.450×</text><text x="954" y="216" class="value">2.192×</text>
+  <text x="661" y="455" class="label">seed 17</text><text x="761" y="455" class="label">seed 31</text><text x="861" y="455" class="label">seed 47</text><text x="961" y="455" class="label">seed 73</text>
+  <rect x="585" y="480" width="455" height="28" rx="14" fill="#eef2ff"/>
+  <text x="610" y="499" class="label">Mean: 2.176× speedup · 66.7% fewer real executions</text>
+</svg>
+
